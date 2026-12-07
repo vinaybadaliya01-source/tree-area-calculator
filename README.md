@@ -24,6 +24,10 @@ The [Design Request Desk demo](design-request-demo/README.md) shows how a team c
 
 The manifest, app icons and service worker are included. To try installation and offline use, serve this repository over HTTPS and open Tree-Area-Calculator.html. Open it once online and wait for the offline-ready message before disconnecting. Opening the downloaded HTML directly still runs the calculator, but does not register the service worker.
 
+## Separate workflow demo: vendor review
+
+The [Vendor Review Desk demo](vendor-review-demo/README.md) shows fictional vendor registration, document checklists, clarification, resubmission and review decisions. It runs in the browser and does not connect to any live company system.
+
 ## License
 
 The original calculator source code and documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses; no rights in third-party assets or trademarks are granted by this repository license.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vendor Review Desk | Demo</title>
+<style>
+:root{--ink:#20332d;--muted:#52635b;--line:#dbe4db;--green:#1f5542;--soft:#edf4ea}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f5ee;font:15px/1.5 system-ui,sans-serif}header{padding:2rem max(5%,calc((100% - 1080px)/2));background:#163e34;color:#fff}h1{margin:.3rem 0;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.04em;line-height:1.08}header p{margin:.5rem 0 0;color:#e3f0e4}.kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800}.wrap{max-width:1120px;margin:auto;padding:20px}.notice{background:#fff0c7;color:#443719;padding:.75rem 1rem;border-radius:.7rem;margin:0 0 16px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:15px;align-items:start}.pane,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.pane h2{margin:0 0 .5rem}.pane p,.card p{margin:.3rem 0}.muted{color:var(--muted)}.field{display:block;font-weight:650;margin:.55rem 0}input,select,textarea,button{font:inherit}.field :is(input,select,textarea){display:block;width:100%;margin-top:.23rem;padding:.42rem .55rem;border:1px solid #9eafa1;border-radius:7px;background:white;color:var(--ink)}textarea{resize:vertical}.tick{display:flex;align-items:flex-start;gap:6px;margin:.3rem 0}.tick input{accent-color:var(--green);margin-top:.33rem}fieldset{margin:.75rem 0;border:1px solid var(--line);border-radius:7px}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}button{cursor:pointer;padding:.38rem .65rem;border-radius:7px;border:1px solid #82a092;color:var(--green);background:white;font-weight:650}button.primary{color:#fff;background:var(--green);border-color:var(--green)}button:focus-visible,:is(input,select,textarea):focus-visible{outline:3px solid #aa7e21;outline-offset:2px}.cards{display:grid;gap:8px}.chip{background:var(--soft);color:var(--green);border-radius:1rem;padding:.17rem .55rem;font-size:.8rem;font-weight:650;white-space:nowrap}.card-title{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}.card h3{margin:0;font-size:1rem}.doc{padding:.2rem .4rem;background:#f4f7f1;list-style:none;border-radius:4px;margin:3px 0}.documents{margin:7px 0;padding:0}.live{font-weight:650;color:var(--green);min-height:1.6em}.tiny{font-size:.86rem}.review-box{background:#f6f8f3;border-radius:7px;padding:.6rem .7rem;margin-top:.55rem}[hidden]{display:none!important}@media(max-width:750px){.grid{grid-template-columns:1fr}.wrap{padding:12px}}
+</style></head>
+<body><header><div class="kicker">Procurement workflow • standalone demo</div><h1>Vendor Review Desk</h1><p>Register a sample supplier, review its document checklist, and record a decision.</p></header>
+<main class="wrap"><p class="notice"><strong>Fictional records only.</strong> No files are uploaded, no real document numbers are requested, and nothing is sent to Google or an external service. Demo changes stay in this browser where local storage is available.</p>
+<div class="grid">
+<section class="pane" aria-labelledby="reg-title"><div class="kicker">01 / Registration</div><h2 id="reg-title">Submit a sample vendor</h2>
+<form id="registration"><label class="field">Sample business name<input name="vendorName" maxlength="65" placeholder="e.g. Sample Nursery C" required></label>
+<label class="field">Supply category<select name="category"><option>Plants &amp; nursery</option><option>Irrigation supplies</option><option>Landscaping materials</option><option>Site services</option></select></label>
+<fieldset><legend>Simulated documents received</legend>
+<label class="tick"><input name="doc" type="checkbox" value="profile"> Company profile</label>
+<label class="tick"><input name="doc" type="checkbox" value="tax"> Tax registration document</label>
+<label class="tick"><input name="doc" type="checkbox" value="bank"> Bank proof</label>
+</fieldset>
+<p class="muted tiny">Select document types only. Do not enter real vendor information, tax numbers or bank details.</p>
+<div class="actions"><button class="primary" type="submit">Submit demo vendor</button><button type="button" id="sample">Fill fictional example</button></div></form>
+</section>
+<section class="pane" aria-labelledby="queue-title"><div class="kicker">02 / Review</div><h2 id="queue-title">Review queue</h2>
+<label class="field">Status filter<select id="filter"><option value="All">All statuses</option><option>Pending</option><option>Clarification Needed</option><option>Approved</option><option>Rejected</option></select></label>
+<p id="count" class="muted tiny"></p><div id="queue" class="cards"></div><div class="actions"><button type="button" id="reset">Restore sample records</button></div>
+</section></div><p id="message" class="live" role="status" aria-live="polite"></p></main>
+<script>
+'use strict';
+const KEY='vendor-review-desk-demo-v1';
+const types={profile:'Company profile',tax:'Tax registration document',bank:'Bank proof'};
+const states=['Pending','Clarification Needed','Approved','Rejected'];
+const examples=[
+{id:'V-001',name:'Sample Nursery A',category:'Plants & nursery',docs:['profile','tax','bank'],decision:'Pending',note:''},
+{id:'V-002',name:'Sample Irrigation B',category:'Irrigation supplies',docs:['profile','tax'],decision:'Clarification Needed',note:'Please provide the sample bank proof.'}];
+const by=id=>document.getElementById(id), form=by('registration'), queue=by('queue'), filter=by('filter');
+const fresh=()=>examples.map(r=>({...r,docs:[...r.docs]}));
+function restore(){try{const raw=JSON.parse(localStorage.getItem(KEY)); if(Array.isArray(raw)&&raw.every(r=>r&&typeof r.id==='string'&&Array.isArray(r.docs)&&states.includes(r.decision)))return raw;}catch{}return fresh();}
+let rows=restore();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(rows));return true;}catch{return false;}}
+function message(t){by('message').textContent=t;}
+function create(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;}
+const hasAll=r=>Object.keys(types).every(k=>r.docs.includes(k));
+function card(r){
+ const c=create('article','card'), head=create('div','card-title'); head.append(create('h3','',r.name),create('span','chip',r.decision));
+ c.append(head,create('p','muted tiny',r.id+' · '+r.category));
+ const docs=create('ul','documents'); for(const [k,v] of Object.entries(types))docs.append(create('li','doc',v+': '+(r.docs.includes(k)?'Received (simulated)':'Missing')));
+ c.append(docs);if(r.note)c.append(create('p','tiny','Latest note: '+r.note));
+ const box=create('div','review-box'), lab=create('label','field','Decision for '+r.id), sel=create('select');for(const state of states)sel.add(new Option(state,state,false,state===r.decision));lab.append(sel);
+ const noteLab=create('label','field','Reviewer note'), note=create('textarea');note.maxLength=220;note.rows=2;note.value=r.note;noteLab.append(note);
+ const actions=create('div','actions'), save=create('button','primary','Save decision');save.type='button';
+ save.addEventListener('click',()=>{
+   const d=sel.value, n=note.value.trim();
+   if(d==='Approved'&&!hasAll(r)){message('Cannot approve '+r.id+' while a checklist item is missing.');return;}
+   if((d==='Clarification Needed'||d==='Rejected')&&!n){message('Add a note explaining what is missing or why it was rejected.');note.focus();return;}
+   r.decision=d;r.note=n;const stored=persist();render();filter.focus();message(r.id+' marked '+d+(stored?'.':' for this page only.'));
+ });
+ actions.append(save);
+ if(r.decision==='Clarification Needed'&&!hasAll(r)){
+   const resub=create('button','','Simulate resubmission');resub.type='button';resub.addEventListener('click',()=>{r.docs=Object.keys(types);r.decision='Pending';r.note='Sample missing documents supplied. Review again.';const stored=persist();render();filter.focus();message(r.id+' returned to Pending for review'+(stored?'.':' for this page only.'));});actions.append(resub);
+ }
+ box.append(lab,noteLab,actions);c.append(box);return c;
+}
+function render(){
+ const visible=rows.filter(r=>filter.value==='All'||r.decision===filter.value).slice().reverse();queue.replaceChildren();
+ by('count').textContent=visible.length+' of '+rows.length+' sample records shown';
+ for(const r of visible)queue.append(card(r));
+ if(!visible.length)queue.append(create('p','muted','No records match this status.'));
+}
+by('sample').addEventListener('click',()=>{form.elements.vendorName.value='Sample Landscaping C';form.elements.category.value='Landscaping materials';for(const d of form.querySelectorAll('[name=doc]'))d.checked=d.value!=='bank';message('Fictional example filled. Save it to test the review queue.');});
+form.addEventListener('submit',e=>{
+ e.preventDefault();const data=new FormData(form);const name=String(data.get('vendorName')||'').trim();
+ if(!name){message('Enter a fictional business name.');return;}
+ const docs=data.getAll('doc').filter(d=>Object.hasOwn(types,d));
+ const next=1+Math.max(0,...rows.map(r=>Number(r.id.slice(2))||0));
+ const id='V-'+String(next).padStart(3,'0');rows.push({id,name,category:String(data.get('category')),docs,decision:'Pending',note:''});
+ const stored=persist();filter.value='All';form.reset();render();message(id+' added to the demo queue'+(stored?'.':' for this page only.'));
+});
+filter.addEventListener('change',render);
+by('reset').addEventListener('click',()=>{if(!window.confirm('Replace the local demo records with the original samples?'))return;rows=fresh();persist();filter.value='All';form.reset();render();message('Sample records restored.');});
+render();
+</script></body></html>
