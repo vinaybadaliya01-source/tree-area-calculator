@@ -20,6 +20,10 @@ Open the [Plant List Calculator source and setup instructions](plant-list-calcul
 
 The [Design Request Desk demo](design-request-demo/README.md) shows how a team can check the site survey and KML, submit a design request, and track revisions. The demo uses fictional data and has no connection to any live form or company system.
 
+## Optional: install the Tree Area Calculator
+
+The manifest, app icons and service worker are included. To try installation and offline use, serve this repository over HTTPS and open Tree-Area-Calculator.html. Open it once online and wait for the offline-ready message before disconnecting. Opening the downloaded HTML directly still runs the calculator, but does not register the service worker.
+
 ## License
 
 The original calculator source code and documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses; no rights in third-party assets or trademarks are granted by this repository license.
