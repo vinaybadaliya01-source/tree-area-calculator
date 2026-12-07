@@ -16,6 +16,10 @@ With 16,000 sq ft of planting area and 2 ft × 2 ft spacing, each tree takes 4 s
 
 Open the [Plant List Calculator source and setup instructions](plant-list-calculator/README.md). Enter the estimated total from the Tree Area Calculator, choose the plantation layers and select the species. The Plant List Calculator distributes quantities and exports a spreadsheet. For the example above, carry the 4,000-tree estimate into the second tool as the target total.
 
+## Before both calculators: collect the design request
+
+The [Design Request Desk demo](design-request-demo/README.md) shows how a team can check the site survey and KML, submit a design request, and track revisions. The demo uses fictional data and has no connection to any live form or company system.
+
 ## License
 
 The original calculator source code and documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses; no rights in third-party assets or trademarks are granted by this repository license.
