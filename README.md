@@ -28,6 +28,10 @@ The manifest, app icons and service worker are included. To try installation and
 
 The [Vendor Review Desk demo](vendor-review-demo/README.md) shows fictional vendor registration, document checklists, clarification, resubmission and review decisions. It runs in the browser and does not connect to any live company system.
 
+## Separate workflow demo: work orders
+
+The [Work Order Desk demo](work-order-demo/README.md) shows a fictional work request, approval, issue, revision and completion in a searchable browser-local register.
+
 ## License
 
 The original calculator source code and documentation are available under the [MIT License](LICENSE). Third-party dependencies retain their own licenses; no rights in third-party assets or trademarks are granted by this repository license.
