@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A self-contained demo for plantation design requests and revisions, using sample data.">
+<meta name="description" content="A self-contained demo for plantation design requests, revisions and project tracking using sample data.">
 <title>Plantation Design Desk | Workflow Demo</title>
 <style>
 :root{color-scheme:light;--forest:#173e33;--pine:#245644;--leaf:#e4eee1;--ink:#182c25;--muted:#51645b;--paper:#f4f3ec;--white:#fff;--line:#d9e2d9;--gold:#f0d897}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}header{background:var(--forest);color:white;padding:26px max(5%,calc((100% - 1120px)/2));white-space:normal}.brand{letter-spacing:.14em;font-size:.76rem;font-weight:750;text-transform:uppercase;color:#dcf0dc}.chip{display:inline-block;border:1px solid #b8cbbd;border-radius:2rem;padding:.18rem .65rem;font-size:.76rem;white-space:nowrap}.hero{display:flex;align-items:flex-start;gap:8px 16px;justify-content:space-between;flex-wrap:wrap}.hero h1{margin:.3rem 0 .2rem;line-height:1.06;font-size:clamp(2rem,5vw,3.25rem);font-weight:680;letter-spacing:-.045em}.hero p{margin:.5rem 0 0;color:#e0ede2}.wrap{max-width:1160px;padding:22px 20px 48px;margin:auto}.notice{background:#fbefca;border:1px solid #e9d28a;border-radius:12px;padding:11px 14px;margin:0 0 20px;color:#423715}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:20px;align-items:start}.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:17px;padding:18px 19px}.kicker{text-transform:uppercase;font-size:.72rem;letter-spacing:.12em;font-weight:750;color:var(--pine);margin:0}.panel h2{margin:0 0 8px;font-size:1.46rem;letter-spacing:-.03em}.panel p{margin:0 0 12px}.muted{color:var(--muted)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:block;margin:0 0 11px;font-weight:650}.field :is(input,select,textarea){display:block;width:100%;margin-top:4px;padding:8px 10px;background:#fff;border:1px solid #acbdb1;border-radius:8px;color:var(--ink)}textarea{resize:vertical;min-height:60px}.field small{color:var(--muted);font-weight:400}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary{border-radius:8px;padding:8px 12px;border:1px solid #9dac9f;font-weight:650}.primary{color:white;background:var(--pine);border-color:var(--pine)}.secondary{background:#fff;color:var(--pine)}button:focus-visible,:is(input,textarea,select):focus-visible{outline:3px solid #96711e;outline-offset:2px}.checks{background:#eff4e9;border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:8px 10px}.check{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:4px 0}.check input{margin-top:.35rem;accent-color:var(--pine)}.messages{margin-top:10px;color:var(--pine);font-weight:650}.cards{display:grid;gap:9px}.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.cardtop{display:flex;gap:5px 10px;flex-wrap:wrap;justify-content:space-between;align-items:center}.card h3{margin:2px 0;font-size:1rem}.card p{font-size:.9rem;margin:4px 0;overflow-wrap:anywhere}.card .chip{background:var(--leaf);border-color:transparent;color:var(--forest)}.card .field{font-size:.88rem;margin:5px 0}.card select{font-size:.86rem;padding:4px 8px}.stat{font-weight:700;font-size:.88rem;color:var(--pine)}.topline{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}.empty{border:1px dashed var(--line);padding:12px;border-radius:8px}.footer{margin:18px 4px 0;color:var(--muted);font-size:.87rem}[hidden]{display:none!important}
 @media(max-width:800px){.grid{grid-template-columns:1fr}}@media(max-width:410px){.row{grid-template-columns:1fr}.panel{padding:14px}.wrap{padding:15px 10px 36px}}
-</style></head><body>
+.stat-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px;margin:10px 0 13px}.stat-button{border:1px solid var(--line);border-radius:9px;text-align:left;background:#f4f7ef;color:var(--forest);padding:6px 8px;line-height:1.2}.stat-button[aria-pressed="true"]{border-color:var(--pine);background:var(--leaf);box-shadow:inset 0 -2px var(--pine)}.stat-button strong{display:block;font-size:1.17rem;margin-bottom:.17rem}.stat-button span{display:block;font-size:.78rem}.result-line{margin-bottom:8px!important;font-size:.86rem}.request-tools{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:8px}.card-context{font-size:.83rem!important;color:var(--muted)}@media(max-width:410px){.request-tools{grid-template-columns:1fr;gap:0}}</style></head><body>
 <header><div class="brand">Plantation design workflow</div><div class="hero"><div><h1>Design Request Desk</h1><p>Collect the right site information before design starts. Track requests and revisions in one place.</p></div><span class="chip">Standalone demo</span></div></header>
 <main class="wrap">
 <p class="notice"><strong>Sample data only.</strong> This demo does not submit to Google Forms, connect to Sheets or Drive, or upload any files. Changes stay in this browser when local storage is available. Do not enter confidential data.</p>
@@ -37,7 +37,10 @@
 </form>
 </section>
 <section class="panel" aria-labelledby="register-title"><div class="topline"><div><p class="kicker">02 / Tracking</p><h2 id="register-title">Request register</h2></div><div id="stat" class="stat"></div></div>
-<label class="field">Show requests<select id="filter"><option value="All">All statuses</option><option>Submitted</option><option>Needs information</option><option>In design</option><option>Completed</option></select></label>
+<div id="stats" class="stat-board" aria-label="Requests by status"></div>
+<div class="request-tools"><label class="field">Search by request ID or project name<input type="search" id="search" placeholder="e.g. DR-002 or Demo Lake Park" autocomplete="off"></label>
+<label class="field">Status<select id="filter"><option value="All">All statuses</option><option>Submitted</option><option>Needs information</option><option>In design</option><option>Completed</option></select></label></div>
+<p id="resultCount" class="muted result-line" aria-live="polite"></p>
 <div id="cards" class="cards"></div>
 <div class="actions" style="margin-top:12px"><button type="button" class="secondary" id="reset">Restore sample data</button></div>
 </section></div>
@@ -49,10 +52,12 @@ const KEY='plantation-design-desk-demo-v1';
 const statusOptions=['Submitted','Needs information','In design','Completed'];
 const sample=[
 {id:'DR-001',type:'New design',requester:'Sample Site Team',project:'Demo Lake Park',location:'Demo District',due:'',base:'',scope:'Plan planting pockets and preserve the maintenance access route.',status:'In design'},
-{id:'DR-002',type:'Revision',requester:'Sample Operations Team',project:'Demo Lake Park',location:'Demo District',due:'',base:'DR-001',scope:'Widen the entrance path without changing the plot boundary.',status:'Submitted'}
+{id:'DR-002',type:'Revision',requester:'Sample Operations Team',project:'Demo Lake Park',location:'Demo District',due:'',base:'DR-001',scope:'Widen the entrance path without changing the plot boundary.',status:'Submitted'},
+{id:'DR-003',type:'New design',requester:'Sample Field Team',project:'Demo Riverside Belt',location:'Demo District',due:'',base:'',scope:'Prepare a planting plan after the site boundary is confirmed.',status:'Needs information'},
+{id:'DR-004',type:'New design',requester:'Sample Parks Team',project:'Demo Hill Garden',location:'Demo Region',due:'',base:'',scope:'Complete a draft layout for the demonstration garden.',status:'Completed'}
 ];
 const get=id=>document.getElementById(id);
-const form=get('request'), kind=get('requestType'), base=get('base'), cards=get('cards'), filter=get('filter');
+const form=get('request'), kind=get('requestType'), base=get('base'), cards=get('cards'), filter=get('filter'), search=get('search'), stats=get('stats');
 function fresh(){return sample.map(x=>({...x}));}
 function load(){try{const raw=localStorage.getItem(KEY); if(raw){const x=JSON.parse(raw);if(Array.isArray(x)&&x.every(r=>r&&typeof r.id==='string'&&statusOptions.includes(r.status)))return x;}}catch{}return fresh();}
 let records=load();
@@ -61,10 +66,22 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function notify(text){get('notice').textContent=text;}
 function mode(){const revision=kind.value==='Revision';get('baseField').hidden=!revision;get('checklist').hidden=revision;base.required=revision;form.elements.survey.required=!revision;form.elements.kml.required=!revision;get('scopeLabel').textContent=revision?'What should change?':'What needs to be designed?';}
 function updateBase(){const keep=base.value;base.replaceChildren(new Option('Select a previous request',''));for(const r of records.filter(r=>r.type==='New design'))base.add(new Option(r.id+' · '+r.project,r.id)); if(records.some(r=>r.id===keep&&r.type==='New design'))base.value=keep;}
+function renderStats(){
+stats.replaceChildren();
+for(const status of ['All',...statusOptions]){
+const n=status==='All'?records.length:records.filter(r=>r.status===status).length;
+const button=el('button','stat-button');button.type='button';button.setAttribute('aria-pressed',String(filter.value===status));
+button.append(el('strong','',String(n)),el('span','',status==='All'?'All requests':status));button.setAttribute('data-status',status);
+button.addEventListener('click',()=>{filter.value=status;render();Array.from(stats.querySelectorAll('button')).find(x=>x.getAttribute('data-status')===status)?.focus();});
+stats.append(button);
+}}
 function render(){
-get('stat').textContent=records.length+' total · '+records.filter(r=>r.status==='Completed').length+' completed';
-const visible=records.filter(r=>filter.value==='All'||r.status===filter.value).slice().reverse();cards.replaceChildren();
-if(!visible.length){cards.append(el('p','empty','No requests have this status.'));return;}
+get('stat').textContent=new Set(records.map(r=>r.project.trim().toLowerCase())).size+' demo projects';
+renderStats();
+const query=search.value.trim().toLowerCase();
+const visible=records.filter(r=>(filter.value==='All'||r.status===filter.value)&&(!query||r.id.toLowerCase().includes(query)||r.project.toLowerCase().includes(query))).slice().reverse();cards.replaceChildren();
+get('resultCount').textContent='Showing '+visible.length+' of '+records.length+' requests';
+if(!visible.length){cards.append(el('p','empty','No requests match this search and status.'));return;}
 for(const r of visible){
  const box=el('article','card'), top=el('div','cardtop');top.append(el('span','kicker',r.id+' · '+r.type));top.append(el('span','chip',r.status));
  box.append(top,el('h3','',r.project),el('p','muted',r.location+' · '+r.requester+(r.due?' · Target '+r.due:'')+(r.base?' · Revises '+r.base:'')),el('p','',r.scope));
@@ -72,12 +89,12 @@ for(const r of visible){
  sel.addEventListener('change',()=>{r.status=sel.value;const stored=save();render();const remaining=Array.from(cards.querySelectorAll('select')).find(x=>x.getAttribute('aria-label')==='Update status for '+r.id);(remaining||filter).focus();notify(r.id+' updated to '+r.status+(stored?'.':' for this page only.'));});
  sel.setAttribute('aria-label','Update status for '+r.id);lab.append(sel);box.append(lab);cards.append(box);
 }}
-kind.addEventListener('change',mode);filter.addEventListener('change',render);
+kind.addEventListener('change',mode);filter.addEventListener('change',render);search.addEventListener('input',render);
 base.addEventListener('change',()=>{const parent=records.find(r=>r.id===base.value);if(parent){form.elements.project.value=parent.project;form.elements.location.value=parent.location;}});
 get('example').addEventListener('click',()=>{
  form.elements.requester.value='Sample Site Team';
  const revision=kind.value==='Revision';if(revision){base.value=records.find(r=>r.type==='New design')?.id||'';base.dispatchEvent(new Event('change'));}
- else{form.elements.project.value='Demo Riverside Belt';form.elements.location.value='Demo District';form.elements.survey.checked=true;form.elements.kml.checked=true;}
+ else{form.elements.project.value='Demo Oak Walk';form.elements.location.value='Demo District';form.elements.survey.checked=true;form.elements.kml.checked=true;}
  form.elements.scope.value=revision?'Move the path away from the existing trees.':'Plan plantation pockets, an access path and space for maintenance.';notify('Sample fields filled. You can edit them or save the demo request.');
 });
 form.addEventListener('submit',e=>{
@@ -88,8 +105,8 @@ form.addEventListener('submit',e=>{
  if(!revision&&(!form.elements.survey.checked||!form.elements.kml.checked)){notify('Confirm both documents first. No files are uploaded.');return;}
  const count=Math.max(0,...records.map(r=>Number(r.id.split('-').pop())||0))+1,id='DR-'+String(count).padStart(3,'0');
  records.push({id,type:kind.value,requester:text('requester'),project:text('project'),location:text('location'),due:text('due'),base:revision?base.value:'',scope:text('scope'),status:'Submitted'});
- const stored=save();form.reset();filter.value='All';mode();updateBase();render();notify(id+' saved '+(stored?'in this browser.':'for this page only.')+' Nothing was sent to Google.');
+ const stored=save();form.reset();filter.value='All';search.value='';mode();updateBase();render();notify(id+' saved '+(stored?'in this browser.':'for this page only.')+' Nothing was sent to Google.');
 });
-get('reset').addEventListener('click',()=>{if(!window.confirm('Replace the demo requests saved in this browser with the original samples?'))return;records=fresh();const stored=save();form.reset();filter.value='All';mode();updateBase();render();notify(stored?'Sample requests restored.':'Sample requests restored for this page only.');});
+get('reset').addEventListener('click',()=>{if(!window.confirm('Replace the demo requests saved in this browser with the original samples?'))return;records=fresh();const stored=save();form.reset();filter.value='All';search.value='';mode();updateBase();render();notify(stored?'Sample requests restored.':'Sample requests restored for this page only.');});
 mode();updateBase();render();
 </script></body></html>
