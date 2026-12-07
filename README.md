@@ -11,3 +11,7 @@ Estimate how many trees fit on a plantation plot based on planting area and spac
 ## Worked example
 
 With 16,000 sq ft of planting area and 2 ft × 2 ft spacing, each tree takes 4 sq ft in a square grid. The estimate is **4,000 trees** (16,000 ÷ 4). Actual field counts depend on plot shape and edge clearances.
+
+## Next: create a species-wise planting list
+
+Open the [Plant List Calculator source and setup instructions](plant-list-calculator/README.md). Enter the estimated total from the Tree Area Calculator, choose the plantation layers and select the species. The Plant List Calculator distributes quantities and exports a spreadsheet. For the example above, carry the 4,000-tree estimate into the second tool as the target total.
