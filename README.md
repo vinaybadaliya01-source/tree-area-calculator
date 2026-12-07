@@ -1,2 +1,13 @@
-# tree-area-calculator
-Estimate plantation tree counts from the available planting area and spacing.
+# Tree Area Calculator
+
+Estimate how many trees fit on a plantation plot based on planting area and spacing.
+
+## How to use
+
+1. Open the [live calculator](https://vinay-tree-area-planner.bakedcardinal8.chatgpt.site/) or open `Tree-Area-Calculator.html` in a browser.
+2. Enter the available planting area and its unit. Exclude paths and other non-plantable areas if they are not part of the available area.
+3. Enter plant-to-plant and row-to-row spacing to estimate the total tree count.
+
+## Worked example
+
+With 16,000 sq ft of planting area and 2 ft × 2 ft spacing, each tree takes 4 sq ft in a square grid. The estimate is **4,000 trees** (16,000 ÷ 4). Actual field counts depend on plot shape and edge clearances.
