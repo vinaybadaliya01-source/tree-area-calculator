@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tree Area Calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193f32;background:#f5f6f0;font:16px "DM Sans",Arial,sans-serif}header,main{max-width:1120px;margin:auto;padding:22px 28px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cbd6c8}header b{letter-spacing:.05em}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #aebeb0;background:transparent;padding:10px 16px;border-radius:7px}h1,h2,p{margin:0}h1{font:clamp(42px,6vw,76px)/1.1 Georgia,serif;letter-spacing:-.05em;margin:20px 0 10px}h2{font:30px Georgia,serif}p{line-height:1.5}.grid{display:grid;grid-template-columns:1.14fr 1fr;gap:20px;margin:28px 0 20px;align-items:start}.panel{padding:26px;background:#fff;border:1px solid #d5ddce;border-radius:14px}.result{background:#153f32;color:#f3f7df;overflow:hidden}.result strong{display:block;font:clamp(44px,6vw,76px) Georgia,serif;color:#d4ef91;margin-top:10px}.result canvas{width:100%;height:120px;display:block;margin:16px 0}.result button{color:inherit;border-color:#90a696;margin-top:18px}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}label,legend{display:block;font-weight:600;font-size:14px;margin-top:18px}input,select{width:100%;background:#f8faf5;border:1px solid #bdcbbd;border-radius:6px;padding:10px;margin:7px 0 0}fieldset{border:0;padding:0;margin:0}fieldset label{font-weight:400;margin-top:2px}summary{cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;margin-top:18px}td,th{text-align:right;padding:8px;border-bottom:1px solid #e0e7db}td:first-child,th:first-child{text-align:left}.result p{margin-top:9px}.info{color:#496254}.lower{margin-bottom:16px}.error{color:#ffd9ae}[hidden]{display:none!important}button:hover{background:#83987825}footer{padding:4px 0 24px;font-size:14px}@media(max-width:700px){header,main{padding:16px}.grid{grid-template-columns:1fr}.panel{padding:20px}header button{font-size:14px}}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./tree-180.png"><link rel="icon" href="./tree-192.png"><meta name="theme-color" content="#153f32"><meta name="apple-mobile-web-app-title" content="Tree Area"></head><body><header><b>♧ &nbsp;Plantation planning</b><button id="download">Download app</button></header><main><h1>Tree Area Calculator</h1><p class="info">Plan your planting grid, compare spacing and estimate tree quantities.</p>
+<div class="grid"><section class="panel"><h2>Plot inputs</h2><label>Calculate<select id="mode"><option value="count">Number of trees</option><option value="area">Required plantation area</option><option value="spacing">Spacing for a target quantity</option></select></label>
+<div class="row" id="areaRow"><label><span id="areaLabel">Plot area</span><input type="number" id="plot" value="1165" step="any" min="0"></label><label>Area unit<select id="unit"><option value="1">Square metres</option><option value=".09290304">Square feet</option><option value="4046.8564224">Acres</option></select></label></div>
+<label id="countRow" hidden="">Target trees<input type="number" id="qty" min="1" step="1" value="5500"></label>
+<div id="spaces"><fieldset><legend>Plant-to-plant spacing</legend><div class="row"><label>Feet<input id="pf" type="number" min="0" value="2"></label><label>Inches<input id="pi" type="number" min="0" max="11" value="0"></label></div></fieldset>
+<label><input type="checkbox" id="square" checked="" style="width:auto"> Use the same row spacing</label><fieldset id="rows" hidden=""><legend>Row-to-row spacing</legend><div class="row"><label>Feet<input id="rf" type="number" min="0" value="2"></label><label>Inches<input id="ri" type="number" min="0" max="11" value="0"></label></div></fieldset></div>
+<label>Layer distribution<select id="layers"><option value="0">None</option><option value="3">Miyawaki · 3 layers</option><option value="5">Miyawaki · 5 layers</option></select></label><label id="dedRow" hidden="">Quantity deduction (%)<input id="ded" type="number" min="0" max="100" step="any" value="5"></label></section>
+<section class="panel result" aria-live="polite"><h2 id="title">Plantation quantity</h2><strong id="big">3,134</strong><p id="sub">trees</p><canvas id="diagram" aria-label="Illustrative planting grid" width="800" height="240"></canvas><p id="detail">1,165 m² · 0.28788 acres</p><p id="formula">2′ 0″ × 2′ 0″ grid · 0.3716 m² per tree</p><button id="share" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><circle cx="5" cy="12" r="3"></circle><circle cx="18" cy="5" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8 11 7-4m-7 6 7 4"></path></svg> Share result</button> <button id="copy">Copy result</button></section></div>
+<section class="panel lower" id="allocation" hidden=""></section>
+<details class="panel lower" id="compare"><summary>Compare square spacing · 1′6″ to 3′0″</summary><div id="series"><table><thead><tr><th>Spacing</th><th>m² per plant</th><th>Gross trees</th></tr></thead><tbody><tr><td>1′ 6″</td><td>0.209</td><td>5,573</td></tr><tr><td>1′ 7″</td><td>0.2329</td><td>5,002</td></tr><tr><td>1′ 8″</td><td>0.2581</td><td>4,514</td></tr><tr><td>1′ 9″</td><td>0.2845</td><td>4,094</td></tr><tr><td>1′ 10″</td><td>0.3123</td><td>3,730</td></tr><tr><td>1′ 11″</td><td>0.3413</td><td>3,413</td></tr><tr><td>2′ 0″</td><td>0.3716</td><td>3,134</td></tr><tr><td>2′ 1″</td><td>0.4032</td><td>2,889</td></tr><tr><td>2′ 2″</td><td>0.4361</td><td>2,671</td></tr><tr><td>2′ 3″</td><td>0.4703</td><td>2,477</td></tr><tr><td>2′ 4″</td><td>0.5058</td><td>2,303</td></tr><tr><td>2′ 5″</td><td>0.5426</td><td>2,147</td></tr><tr><td>2′ 6″</td><td>0.5806</td><td>2,006</td></tr><tr><td>2′ 7″</td><td>0.62</td><td>1,879</td></tr><tr><td>2′ 8″</td><td>0.6606</td><td>1,763</td></tr><tr><td>2′ 9″</td><td>0.7026</td><td>1,658</td></tr><tr><td>2′ 10″</td><td>0.7458</td><td>1,562</td></tr><tr><td>2′ 11″</td><td>0.7903</td><td>1,474</td></tr><tr><td>3′ 0″</td><td>0.8361</td><td>1,393</td></tr></tbody></table></div></details><p id="offlineState" role="status">Ready for offline use</p><footer>Use the plantable area after excluding paths, ponds and other obstructions. Counts assume a regular planting grid.<p style="margin-top:12px"><strong>Feedback</strong> · <a href="mailto:design@catchfoundation.in">design@catchfoundation.in</a> · <a href="tel:+919601106586">+91 96011 06586</a></p></footer><dialog id="shareMenu" aria-labelledby="shareTitle" style="max-width:min(94vw,32rem);border:1px solid #bdcbbd;border-radius:12px;color:#193f32"><h2 id="shareTitle">Share calculation</h2><pre id="preview" style="white-space:pre-wrap;font:inherit"></pre><p><a id="wa" target="_blank" rel="noopener">WhatsApp</a> · <a id="sms">Messages</a></p><form method="dialog"><button>Close</button></form></dialog></main>
+<script>
+const el=id=>document.getElementById(id),num=id=>el(id).valueAsNumber,fmt=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d}),ft2=.09290304,acre=4046.8564224;
+const inches=n=>Math.floor(n/12)+'′ '+(n%12)+'″';
+function gridCount(area,cell){const raw=area/cell;return Math.floor(raw+Number.EPSILON*raw*3)}
+function readSpacing(f,i){const a=num(f),b=num(i);if(!Number.isInteger(a)||a<0||!Number.isInteger(b)||b<0||b>11||!(a*12+b>0))throw Error('Use whole feet and 0–11 inches, with a positive total spacing.');return a*12+b}
+function table(head,rows){return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function draw(x,y){const c=el('diagram'),ctx=c.getContext('2d');c.width=800;c.height=240;ctx.clearRect(0,0,800,240);const dx=Math.min(110,Math.max(35,70*Math.sqrt(x/y))),dy=Math.min(100,Math.max(32,65*Math.sqrt(y/x)));for(let i=15;i<820;i+=dx)for(let j=10;j<255;j+=dy){ctx.strokeStyle='#50755a';ctx.strokeRect(i,j,dx,dy);ctx.fillStyle='#a6cc80';ctx.beginPath();ctx.arc(i,j,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#d7edaa';ctx.beginPath();ctx.arc(i,j,13,0,Math.PI*2);ctx.stroke()}}
+function update(){const mode=el('mode').value,layer=mode==='count'?+el('layers').value:0;el('layers').parentElement.hidden=mode!=='count';el('areaRow').hidden=mode==='area';el('countRow').hidden=mode==='count';el('spaces').hidden=mode==='spacing';el('rows').hidden=el('square').checked;el('dedRow').hidden=!layer;el('allocation').hidden=true;el('compare').hidden=true;el('diagram').hidden=false;el('areaLabel').textContent=mode==='count'?'Plot area':'Plantable area';el('share').disabled=false;el('copy').disabled=false;el('copy').textContent='Copy result';
+try{let area=num('plot')*Number(el('unit').value),q=num('qty'),x,y;if(mode!=='area'&&!(area>0&&Number.isFinite(area)))throw Error('Enter a positive '+el('areaLabel').textContent.toLowerCase()+'.');if(mode!=='count'&&!(q>0&&Number.isSafeInteger(q)))throw Error('Enter a positive whole number of trees.');if(mode!=='spacing'){x=readSpacing('pf','pi');y=el('square').checked?x:readSpacing('rf','ri')}else{x=y=Math.sqrt(area/q)/.0254}
+const cell=x*y*.0254**2;if(mode==='count')q=gridCount(area,cell);if(mode==='area')area=q*cell;if(!Number.isSafeInteger(q)||!Number.isFinite(area)||!Number.isFinite(cell))throw Error('Input exceeds the calculation range.');
+let net=q,extra='';if(layer){const d=num('ded');if(!(d>=0&&d<=100))throw Error('Enter a deduction from 0 to 100%.');net=q-Math.round(q*d/100);const weights=layer===3?[1/3,1/3,1/3]:[.15,.15,.4,.15,.15],names=layer===3?['Subtree','Tree','Canopy']:['Subtree-1','Tree-1','Canopy','Tree-2','Subtree-2'];let left=net;const data=weights.map((w,i)=>{const n=i===weights.length-1?left:Math.min(left,Math.round(net*w));left-=n;return [names[i],fmt(w*100)+'%',fmt(n)]});extra='Gross '+fmt(q)+' · Deduct '+fmt(q-net)+' ('+fmt(d)+'%)';el('allocation').innerHTML='<h2>Miyawaki distribution</h2>'+table(['Layer','Ratio','Plants'],data);el('allocation').hidden=false}
+el('title').textContent=mode==='count'?(layer?'Net plantation quantity':'Plantation quantity'):mode==='area'?'Required area':'Square grid spacing';el('big').textContent=mode==='count'?fmt(net):mode==='area'?fmt(area)+' m²':fmt(x,2)+' in';el('sub').textContent=mode==='spacing'?(Math.floor(x+.00000001)>0?'Whole-inch spacing to fit target: '+inches(Math.floor(x+.00000001)):'Spacing is below one inch.'):(mode==='count'?'trees':'for '+fmt(q)+' trees');el('detail').textContent=fmt(area,3)+' m² · '+fmt(area/acre,5)+' acres'+(extra?' · '+extra:'');el('formula').textContent=mode==='spacing'?'Square root of plantable area per tree, for '+fmt(q)+' trees.':inches(x)+' × '+inches(y)+' grid · '+fmt(cell,4)+' m² per tree';draw(x,y);el('compare').hidden=false;el('series').innerHTML=table(['Spacing','m² per plant','Gross trees'],Array.from({length:19},(_,i)=>{const s=i+18,a=(s*.0254)**2;return [inches(s),fmt(a,4),fmt(gridCount(area,a))]}))}
+catch(e){el('title').textContent='Check plot inputs';el('big').textContent='';el('sub').textContent=e.message;el('detail').textContent=el('formula').textContent='';el('share').disabled=true;el('copy').disabled=true;el('diagram').hidden=true}}
+document.addEventListener('input',update);
+function calculationMessage() {
+  const mode = el('mode').value;
+  const lines = ['Tree Area Calculator', el('mode').selectedOptions[0].textContent, ''];
+  if (mode !== 'area') {
+    const units = { '1': 'm²', '.09290304': 'sq ft', '4046.8564224': 'acres' };
+    lines.push(el('areaLabel').textContent + ': ' + fmt(num('plot'), 6) + ' ' + units[el('unit').value]);
+  }
+  if (mode !== 'count') lines.push('Target quantity: ' + fmt(num('qty')) + ' trees');
+  if (mode !== 'spacing') {
+    const plant = readSpacing('pf','pi');
+    const row = el('square').checked ? plant : readSpacing('rf','ri');
+    lines.push('Plant-to-plant: ' + inches(plant), 'Row-to-row: ' + inches(row));
+  }
+  lines.push('', el('title').textContent + ': ' + el('big').textContent + (mode === 'count' ? ' trees' : ''));
+  if (mode === 'spacing') lines.push(el('sub').textContent);
+  if (mode === 'area') lines.push(el('detail').textContent);
+  if (!el('allocation').hidden) {
+    lines.push(el('detail').textContent.split(' · ').slice(2).join(' · '), '', 'Miyawaki distribution');
+    for (const row of el('allocation').querySelectorAll('tbody tr')) {
+      const [label, ratio, plants] = Array.from(row.cells, cell => cell.textContent);
+      lines.push(label + ' (' + ratio + '): ' + plants);
+    }
+  }
+  return lines.join('\n');
+}
+el('copy').onclick = async () => {
+  const message = calculationMessage();
+  try { await navigator.clipboard.writeText(message); el('copy').textContent='Copied'; }
+  catch { prompt('Copy this result', message); }
+};
+el('share').onclick = async () => {
+  const message = calculationMessage();
+  if (navigator.share) {
+    try { await navigator.share({ text: message }); return; }
+    catch (error) { if (error.name === 'AbortError') return; }
+  }
+  el('preview').textContent = message;
+  const body = encodeURIComponent(message);
+  el('wa').href = 'https://wa.me/?text=' + body;
+  el('sms').href = 'sms:' + (/iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?') + 'body=' + body;
+  el('shareMenu').showModal();
+};
+el('download').onclick=()=>{const url=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));const a=document.createElement('a');a.href=url;a.download='Tree-Area-Calculator.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};update();
+</script><script>
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+  const status = document.getElementById('offlineState');
+  status.textContent = 'Preparing offline access…';
+  navigator.serviceWorker.register('./sw.js').then(async registration => {
+    const worker = registration.installing;
+    if (worker) worker.addEventListener('statechange', () => {
+      if (worker.state === 'redundant') status.textContent = 'Offline setup failed. Reopen while online to retry.';
+    });
+    await navigator.serviceWorker.ready;
+    status.textContent = 'Ready for offline use';
+  }).catch(() => { status.textContent = 'Offline setup failed. Reopen while online to retry.'; });
+}
+</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5dedb9689fa3a4c',t:'MTc5NTI1NTMzNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5dedb9689fa3a4c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe>
+
+
+</body></html>
